@@ -399,6 +399,12 @@ function ns.Toggle()
     if main:IsShown() then S.AnimateClose(main) else main:Show() end
 end
 
+-- ouvre la fenêtre (sans la refermer si elle est déjà ouverte)
+function ns.Open()
+    if not main then Build() end
+    if not main:IsShown() then main:Show() end
+end
+
 -- ouvre la fenêtre sur un onglet donné
 function ns.ShowTab(key)
     if not main then Build() end

@@ -162,11 +162,11 @@ function UI.BugButton(parent)
     return b
 end
 
--- menu des thèmes : skin Forever (par défaut) ou interface Blizzard Forever ; rechargement
+-- menu des thèmes : « Par défaut » (skin de l'addon) ou « Forever » (interface du jeu) ; rechargement
 function UI.ThemeSelector(parent)
     local options = {
-        { "default", "Forever", L["Forever (default)"] },
-        { "blizzard", "Blizzard Forever", "Blizzard Forever" },
+        { "default", L["Default"], L["Default"] },
+        { "blizzard", "Forever", "Forever" },
     }
     return S.Dropdown(parent, 130, 180, options, function() return ns.db.theme or "default" end, function(v)
         if (ns.db.theme or "default") == v then return end

@@ -29,10 +29,11 @@ iMorph Rack is an interface only: it needs iMorph to be running and injected int
 - **Your own commands:** save named commands, edit them later. Several commands can go on one line, separated by `;`.
 - **Cosmetic only:** commands that touch gameplay (speed, flying, teleport, collisions and similar) are refused.
 - **Reset:** one button to undo every change.
-- **Two themes:** the custom animated Forever theme (default), or Blizzard Forever with the game's own frame, spellbook parchment pages and book-style ink text. Pick one in the title bar.
+- **Two themes:** Default, the custom animated interface, or Forever, with the game's own frame, spellbook parchment pages and book-style ink text. Pick one in the title bar.
 - **English and French:** follows your game language, or pick one in the title bar.
 - **Report a bug:** the Bug button in the title bar gives you the Discord link, ready to copy.
-- **Minimap button:** click to open or close the window, drag to move it.
+- **Minimap button:** click to open or close the window, drag to move it. iMorph Rack is also in the game's addon menu and has a page in Esc > Options > AddOns.
+- **New version alert:** a line in the chat when a guild or group member has a newer version.
 
 ### Installation
 
@@ -46,6 +47,8 @@ Copy the `iMorphRack_Forever` folder into `Interface\AddOns`, then restart the g
 | `/imr <preset>` | Apply a preset |
 | `/imr reset` | Undo every change |
 | `/imr bug` | Get the Discord link to report a bug |
+| `/imr version [on\|off]` | Show the version, turn the new version alert on or off |
+| `/imr help` | List the commands |
 
 ### Copyright
 
@@ -69,10 +72,11 @@ iMorph Rack n'est qu'une interface : iMorph doit être lancé et injecté dans l
 - **Vos commandes :** enregistrez des commandes nommées et modifiez-les ensuite. Plusieurs commandes peuvent tenir sur une ligne, séparées par `;`.
 - **Cosmétique uniquement :** les commandes qui touchent au gameplay (vitesse, vol, téléportation, collisions, etc.) sont refusées.
 - **Réinitialisation :** un bouton pour annuler tous les changements.
-- **Deux thèmes :** le thème Forever personnalisé et animé (par défaut), ou Blizzard Forever avec le cadre du jeu, les pages de parchemin du grimoire et un texte à l'encre façon livre. Choix dans la barre de titre.
+- **Deux thèmes :** Par défaut, l'interface personnalisée et animée, ou Forever, avec le cadre du jeu, les pages de parchemin du grimoire et un texte à l'encre façon livre. Choix dans la barre de titre.
 - **Français et anglais :** suit la langue de votre jeu, ou choisissez-la dans la barre de titre.
 - **Signaler un bug :** le bouton Bug de la barre de titre donne le lien Discord, prêt à copier.
-- **Bouton de minicarte :** clic pour ouvrir ou fermer la fenêtre, glisser pour le déplacer.
+- **Bouton de minicarte :** clic pour ouvrir ou fermer la fenêtre, glisser pour le déplacer. iMorph Rack est aussi dans le menu des addons du jeu et a sa page dans Échap > Options > AddOns.
+- **Alerte de nouvelle version :** une ligne dans le chat quand un membre de la guilde ou du groupe a une version plus récente.
 
 ### Installation
 
@@ -86,6 +90,8 @@ Copiez le dossier `iMorphRack_Forever` dans `Interface\AddOns`, puis relancez le
 | `/imr <preset>` | Appliquer un preset |
 | `/imr reset` | Annuler tous les changements |
 | `/imr bug` | Obtenir le lien Discord pour signaler un bug |
+| `/imr version [on\|off]` | Afficher la version, activer ou désactiver l'alerte de nouvelle version |
+| `/imr help` | Lister les commandes |
 
 ### Droits d'auteur
 
