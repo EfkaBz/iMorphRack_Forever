@@ -5,8 +5,8 @@
 <h1 align="center">iMorph Rack (Forever)</h1>
 
 <p align="center">
-  <strong>A clean interface for iMorph's cosmetic commands.</strong><br>
-  <em>Une interface claire pour les commandes cosmétiques d'iMorph.</em>
+  <strong>A control panel (rack) for iMorph, not iMorph itself.</strong><br>
+  <em>Un panneau de contrôle (rack) pour iMorph, et non iMorph lui-même.</em>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 iMorph Rack gives iMorph's cosmetic commands a clean, fully custom animated window. Change your race, gender, model, gear and weapon enchants by clicking instead of typing commands, and keep your favourite looks as presets that can come back on their own at login.
 
-iMorph Rack is an interface only: it needs iMorph to be running and injected into the game. Until it is, the window tells you so and the commands are not sent.
+> **iMorph Rack is NOT iMorph.** It is only a control panel that sends commands to iMorph for you. iMorph is a separate program, not included with this addon: you must get it, launch it and inject it into the game yourself. Without iMorph, clicking the buttons changes nothing. Until iMorph is detected, the window tells you so and the commands are not sent.
 
 ### Features
 
@@ -60,7 +60,7 @@ Copyright (c) 2026 Daeler. All rights reserved. iMorph belongs to its own author
 
 iMorph Rack donne aux commandes cosmétiques d'iMorph une fenêtre claire, entièrement personnalisée et animée. Changez de race, de genre, de modèle, d'équipement et d'enchantements d'arme en cliquant au lieu de taper des commandes, et gardez vos apparences préférées en presets, qui peuvent revenir tout seuls à la connexion.
 
-iMorph Rack n'est qu'une interface : iMorph doit être lancé et injecté dans le jeu. Tant que ce n'est pas le cas, la fenêtre vous le signale et les commandes ne sont pas envoyées.
+> **iMorph Rack n'est PAS iMorph.** Ce n'est qu'un panneau de contrôle qui envoie les commandes à iMorph à votre place. iMorph est un programme à part, non fourni avec cet addon : vous devez vous le procurer, le lancer et l'injecter vous-même dans le jeu. Sans iMorph, cliquer sur les boutons ne change rien. Tant qu'iMorph n'est pas détecté, la fenêtre vous le signale et les commandes ne sont pas envoyées.
 
 ### Fonctionnalités
 

@@ -249,7 +249,7 @@ local function BuildWarning(f)
     pulse:SetTexture(S.MEDIA .. "Glow")
     pulse:SetBlendMode("ADD")
     pulse:SetSize(150, 150)
-    pulse:SetPoint("CENTER", 0, 90)
+    pulse:SetPoint("CENTER", 0, 150)
     pulse:SetVertexColor(1, 0.55, 0.15, 0.7)
     local mark = S.Text(warn, 64, "gold")
     mark:SetPoint("CENTER", pulse, "CENTER", 0, 0)
@@ -270,11 +270,38 @@ local function BuildWarning(f)
     msg:SetWidth(UI.WIDTH - 180)
     msg:SetJustifyH("CENTER")
     msg:SetText(L["Launch iMorph and inject it into the game, then the commands will work. This window will disappear on its own."])
+
+    -- encadré : iMorph Rack n'est pas iMorph (beaucoup de joueurs confondent les deux)
+    local boxW = UI.WIDTH - 220
+    local box = CreateFrame("Frame", nil, warn)
+    box:SetPoint("TOP", msg, "BOTTOM", 0, -18)
+    box:SetWidth(boxW)
+    S.Rounded(box, 10, { 0.06, 0.11, 0.19, 0.95 }, { 0.03, 0.06, 0.11, 0.95 }, { 0.31, 0.82, 1, 0.35 })
+    local head = S.Text(box, 14, "accent")
+    head:SetPoint("TOP", 0, -12)
+    head:SetJustifyH("CENTER")
+    head:SetText(L["iMorph Rack is NOT iMorph"])
+    local lines = {
+        L["iMorph Rack is only a control panel: it sends the commands to iMorph for you, so you don't have to type them."],
+        L["iMorph is a separate program, not included with this addon. You must get it, launch it and inject it yourself."],
+        L["Without iMorph, clicking the buttons changes nothing."],
+    }
+    local h = 12 + head:GetStringHeight()
+    for _, s in ipairs(lines) do
+        local fs = S.Text(box, 12, "text")
+        fs:SetWidth(boxW - 40)
+        fs:SetJustifyH("LEFT")
+        fs:SetText("•  " .. s)
+        fs:SetPoint("TOPLEFT", 20, -(h + 8))
+        h = h + 8 + fs:GetStringHeight()
+    end
+    box:SetHeight(h + 14)
+
     local ignore = UI.Button(warn, L["Continue anyway"], 200, 26, function()
         warn.ignored = true
         S.FadeTo(warn, 0, 0.25, function() warn:Hide(); warn:SetAlpha(1) end)
     end)
-    ignore:SetPoint("TOP", msg, "BOTTOM", 0, -26)
+    ignore:SetPoint("TOP", box, "BOTTOM", 0, -22)
 
     local function Check()
         local show = not ns.IsInjected() and not warn.ignored

@@ -133,6 +133,10 @@ FR["e.g. 1 892 = cat form in display 892"] = "ex. 1 892 = forme de félin en dis
 FR["iMorph is not running"] = "iMorph n'est pas lancé"
 FR["Launch iMorph and inject it into the game, then the commands will work. This window will disappear on its own."] = "Lancez iMorph et injectez-le dans le jeu pour que les commandes fonctionnent. Cette fenêtre disparaîtra toute seule."
 FR["Continue anyway"] = "Continuer quand même"
+FR["iMorph Rack is NOT iMorph"] = "iMorph Rack n'est PAS iMorph"
+FR["iMorph Rack is only a control panel: it sends the commands to iMorph for you, so you don't have to type them."] = "iMorph Rack n'est qu'un panneau de contrôle : il envoie les commandes à iMorph à votre place, pour que vous n'ayez pas à les taper."
+FR["iMorph is a separate program, not included with this addon. You must get it, launch it and inject it yourself."] = "iMorph est un programme à part, non fourni avec cet addon. Vous devez vous le procurer, le lancer et l'injecter vous-même."
+FR["Without iMorph, clicking the buttons changes nothing."] = "Sans iMorph, cliquer sur les boutons ne change rien."
 
 -- v1.1.0 : interface personnalisée, presets, base WoW Forever
 FR["Cosmetic"] = "Cosmétique"
