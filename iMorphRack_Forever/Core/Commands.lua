@@ -30,8 +30,8 @@ local function WatchChat(_, text)
     if ns.db and type(text) == "string" and text:find("iMorph") and text:find("loaded") then
         local wasInjected = ns.IsInjected()
         ns.db.injectedProcess = ProcessStart()
-        -- injection neuve : aucun morph actif, le genre affiché est le vrai
-        if not wasInjected and ns.ClearGender then ns.ClearGender() end
+        -- injection neuve : aucun morph actif, la race et le genre affichés sont les vrais
+        if not wasInjected then ns.ClearModel() end
         -- iMorph vient d'être injecté : on applique ce qui attendait (réapplication auto)
         if not wasInjected and ns.OnInjected then C_Timer.After(1, ns.OnInjected) end
     end
@@ -40,6 +40,8 @@ for i = 1, NUM_CHAT_WINDOWS or 10 do
     local cf = _G["ChatFrame" .. i]
     if cf then hooksecurefunc(cf, "AddMessage", WatchChat) end
 end
+
+local sending = false -- vrai pendant nos propres envois
 
 local function SendOne(cmd)
     cmd = strtrim(cmd)
@@ -51,9 +53,13 @@ local function SendOne(cmd)
     end
     -- ".gender" d'iMorph n'a pas d'argument : il bascule. On garde ".gender 0/1" (valeur absolue)
     -- et on n'envoie la bascule que si le genre affiché n'est pas déjà le bon.
-    -- ".skin" (presets de la 1.2.0) n'existe pas dans iMorph : c'est ".skincolor"
-    cmd = cmd:gsub("^%.[Ss][Kk][Ii][Nn](%s)", ".skincolor%1")
-    local track = cmd
+    local track
+    cmd, track = ns.TranslateCustomization(cmd)
+    if not cmd then
+        print("|cff4fd2ffiMorph Rack|r : " .. format(ns.L["\"%s\" does not exist for the displayed race."],
+            ns.CustomizationLabel(track)))
+        return
+    end
     local g = cmd:lower():match("^%.gender%s*(%d?)$")
     if g then
         local now = ns.CurrentGender()
@@ -67,6 +73,7 @@ local function SendOne(cmd)
         ns.SetGender(want)
     end
     -- l'addon "iMorph" expose son gestionnaire : on l'appelle directement, sans passer par la barre de chat
+    sending = true
     if iMorphChatHandler then
         iMorphChatHandler(cmd)
     else
@@ -76,8 +83,24 @@ local function SendOne(cmd)
         eb:SetText("")
         if ChatEdit_DeactivateChat then ChatEdit_DeactivateChat(eb) end
     end
+    sending = false
     if ns.Track then ns.Track(track) end
 end
+
+-- Commandes tapées dans le chat ou lancées par une macro : on suit la race et le genre affichés,
+-- sinon les options de personnalisation viseraient la mauvaise race.
+local function WatchTyped(msg)
+    if sending or not ns.db or type(msg) ~= "string" then return end
+    local name, args = msg:lower():match("^%.(%a+)%s*(.-)%s*$")
+    if name == "race" then ns.SetRace(args:match("^%d+"))
+    elseif name == "gender" then ns.SetGender(1 - ns.CurrentGender())
+    elseif name == "reset" then ns.ClearModel() end
+end
+local watcher = CreateFrame("Frame")
+watcher:RegisterEvent("PLAYER_LOGIN")
+watcher:SetScript("OnEvent", function()
+    if iMorphChatHandler then hooksecurefunc("iMorphChatHandler", WatchTyped) end
+end)
 
 -- Exécute une ou plusieurs commandes séparées par ";" ou retour à la ligne
 function ns.Run(text)

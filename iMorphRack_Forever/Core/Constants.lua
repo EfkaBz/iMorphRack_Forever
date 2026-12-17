@@ -83,21 +83,3 @@ ns.APPEARANCE = {
     { cmd = ".itemset",  label = "Item set (ID)" },
     { cmd = ".title",    label = "Title (ID)" },
 }
-
--- Options de personnalisation mises en avant en tête du menu (le reste suit, trié)
--- Elles dépendent de la race affichée : iMorph refuse celles que la race n'a pas.
-ns.CUSTOMIZATION_COMMON = {
-    { "skincolor",  "Skin color" },
-    { "face",       "Face" },
-    { "hairstyle",  "Hair style" },
-    { "hair",       "Hair (older races)" },
-    { "haircolor",  "Hair color" },
-    { "facialhair", "Facial hair" },
-    { "features",   "Facial features" },
-    { "eyecolor",   "Eye color" },
-    { "earrings",   "Earrings" },
-    { "piercings",  "Piercings" },
-    { "tattoo",     "Tattoo" },
-    { "horns",      "Horns" },
-    { "tusks",      "Tusks" },
-}

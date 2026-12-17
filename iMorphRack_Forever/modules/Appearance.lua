@@ -4,20 +4,26 @@ local L, UI, S = ns.L, ns.UI, ns.Skin
 local Button, Label, Heading, CommandRow = UI.Button, UI.Label, UI.Heading, UI.CommandRow
 local COL2 = UI.COL2
 
--- menu des options : les plus courantes d'abord, puis toutes celles connues d'iMorph
+-- menu des options : celles de la race et du genre affichés
 local function CustomizationOptions()
-    local t, seen = {}, {}
-    for _, o in ipairs(ns.CUSTOMIZATION_COMMON) do
-        t[#t + 1] = { o[1], L[o[2]], L[o[2]] .. "  |cff8a96a8." .. o[1] .. "|r" }
-        seen[o[1]] = true
+    local t, o = {}, ns.CurrentOptions()
+    for _, e in ipairs(o and o.list or {}) do
+        local label = ns.CustomizationLabel(e[2])
+        t[#t + 1] = { e[2], label, label .. "  |cff8a96a8" .. e[1] .. "|r" }
     end
-    local rest = {}
-    for _, n in ipairs(ns.CustomizationNames()) do
-        if not seen[n] then rest[#rest + 1] = n end
-    end
-    table.sort(rest)
-    for _, n in ipairs(rest) do t[#t + 1] = { n, "." .. n } end
     return t
+end
+
+-- "Elfe de la nuit, Féminin"
+local function ModelName()
+    local id = ns.CurrentRace()
+    local name
+    for _, races in ipairs({ ns.RACES, ns.EXTRA_RACES }) do
+        for _, r in ipairs(races) do
+            if r.id == id then name = L[r.name] end
+        end
+    end
+    return (name or (L["Race ID"] .. " " .. tostring(id))) .. ", " .. L[ns.CurrentGender() == 1 and "Female" or "Male"]
 end
 
 -- dernière valeur envoyée pour une option (look actuel)
@@ -27,7 +33,7 @@ local function LastValue(name)
     return tonumber(v) or 0
 end
 
-local function BuildCustomization(p, x, y)
+local function BuildCustomization(p, x, y, heading)
     local current = "skincolor"
 
     Label(p, L["Option"], 12):SetPoint("TOPLEFT", x, y)
@@ -62,12 +68,23 @@ local function BuildCustomization(p, x, y)
     list:SetPoint("TOPLEFT", x + 142, y - 60)
     UI.Tooltip(list, L["Options of my race"], L["Asks iMorph for the options available for the race you are displaying."])
 
-    local note = Label(p, L["Options depend on the displayed race: iMorph answers \"invalid\" if the race does not have it."], 11, "muted")
+    local note = Label(p, L["Only the options of the displayed race and gender are listed. iMorph applies 8 or 9 of them at most."], 11, "muted")
     note:SetPoint("TOPLEFT", x, y - 92)
     note:SetWidth(UI.PAGE_W - x)
     note:SetJustifyH("LEFT")
 
-    p:HookScript("OnShow", function() value:SetText(tostring(LastValue(current))) end)
+    -- la race ou le genre ont pu changer : on garde l'option choisie si elle existe toujours
+    local function Refresh()
+        local options = CustomizationOptions()
+        local found
+        for _, o in ipairs(options) do found = found or o[1] == current end
+        if not found and options[1] then current = options[1][1] end
+        heading.right:SetText(ModelName())
+        dd.Refresh()
+        value:SetText(tostring(LastValue(current)))
+    end
+    p:HookScript("OnShow", Refresh)
+    Refresh()
 end
 
 local function BuildAppearancePage(p)
@@ -77,8 +94,7 @@ local function BuildAppearancePage(p)
     end
     Button(p, L["Dismount (.mount 0)"], 200, 24, function() ns.Run(".mount 0") end):SetPoint("TOPLEFT", 0, -214)
 
-    Heading(p, L["Character"], COL2, 0)
-    BuildCustomization(p, COL2, -38)
+    BuildCustomization(p, COL2, -38, Heading(p, L["Character"], COL2, 0))
 
     Heading(p, L["Pet"], 0, -262, COL2 - 24)
     CommandRow(p, 0, -300, L["Pet morph (display ID)"], function(v) return ".morphpet " .. v end)

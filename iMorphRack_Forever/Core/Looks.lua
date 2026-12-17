@@ -12,26 +12,6 @@ TRACKED.cust = nil
 -- modèle de base : envoyé d'abord, le reste un peu après (iMorph reconstruit le modèle)
 local BASE = { race = true, gender = true, morph = true }
 
--- options de personnalisation reconnues par iMorph (liste de l'addon iMorph si présent)
-local FALLBACK_CUST = { "skincolor", "face", "hair", "hairstyle", "haircolor", "facialhair", "features", "beard",
-    "mustache", "sideburns", "eyecolor", "eyebrows", "earrings", "piercings", "tattoo", "horns", "tusks", "markings" }
-function ns.CustomizationNames()
-    local list = type(iMorphCustomization) == "function" and iMorphCustomization() or FALLBACK_CUST
-    local out = {}
-    for _, n in ipairs(list) do
-        if n == strtrim(n) then out[#out + 1] = n end
-    end
-    return out
-end
-local custSet
-local function IsCustomization(name)
-    if not custSet then
-        custSet = {}
-        for _, n in ipairs(ns.CustomizationNames()) do custSet[n] = true end
-    end
-    return custSet[name]
-end
-
 -- réglages du personnage (look actuel, réapplication auto)
 function ns.CharDB()
     local key = (UnitName("player") or "?") .. "-" .. (GetRealmName() or "?")
@@ -58,7 +38,16 @@ function ns.CurrentGender()
     return UnitSex("player") == 3 and 1 or 0
 end
 function ns.SetGender(g) if ns.db then ns.CharDB().gender = g end end
-function ns.ClearGender() if ns.db then ns.CharDB().gender = nil end end
+
+-- race affichée, pour choisir les bonnes options de personnalisation (nil = race réelle)
+function ns.SetRace(r) if ns.db and tonumber(r) then ns.CharDB().race = tonumber(r) end end
+
+-- plus aucun morph : race et genre réels
+function ns.ClearModel()
+    if not ns.db then return end
+    local c = ns.CharDB()
+    c.race, c.gender = nil, nil
+end
 
 -- appelé pour chaque commande envoyée : met à jour le look actuel
 function ns.Track(cmd)
@@ -67,9 +56,10 @@ function ns.Track(cmd)
     if not name then return end
     name = name:lower()
     local look = ns.CharDB().look
+    if name == "race" then ns.SetRace(args:match("^%d+")) end
     if name == "reset" then
         wipe(look)
-        ns.ClearGender()
+        ns.ClearModel()
     elseif KEYED[name] then
         local k, v = args:match("^(%S+)%s+(.+)$")
         if not k then return end
@@ -79,7 +69,12 @@ function ns.Track(cmd)
         look.mount = nil
     elseif TRACKED[name] and args ~= "" then
         look[name] = args
-    elseif IsCustomization(name) and args ~= "" then
+    elseif name == "cust" then -- option inconnue de la table, gardée avec son ID
+        local id, v = args:match("^(%d+)%s+(%d+)$")
+        if not id then return end
+        look.cust = look.cust or {}
+        look.cust["cust " .. id] = v
+    elseif ns.IsCustomization(name) and args ~= "" then
         look.cust = look.cust or {}
         look.cust[name] = args
     end
@@ -190,7 +185,7 @@ f:SetScript("OnEvent", function(self, _, isLogin, isReload)
     if isLogin or isReload then
         local c = ns.CharDB()
         -- nouvelle connexion : iMorph a remis le personnage à zéro
-        if isLogin then c.gender = nil end
+        if isLogin then ns.ClearModel() end
         pending = c.auto ~= nil and c.auto ~= "off"
         -- laisse le temps au personnage d'apparaître avant de le modifier
         C_Timer.After(3, AutoApply)

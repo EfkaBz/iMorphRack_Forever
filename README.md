@@ -22,7 +22,7 @@ iMorph Rack gives iMorph's cosmetic commands a clean, fully custom animated wind
 ### Features
 
 - **Race and gender:** classic races, other races available on your client, or any race by its ID.
-- **Appearance:** player model, shapeshift forms (form ID and display ID), pet morph and dismount.
+- **Appearance:** skin color, face, hair and every other option of the displayed race, in any client language, player model, shapeshift forms (form ID and display ID), pet morph and dismount.
 - **Items:** set an item for every equipment slot, fill every slot with your current gear, add weapon enchants, then apply one slot or all of them.
 - **Item database:** more than 15,000 items from WoW Forever, including its new gear and cosmetics, searchable by name or ID and filterable by slot, category, quality and level. Click to copy an ID, Ctrl-click to preview, right-click to copy and apply.
 - **Presets:** every command you send is tracked per character. Save your current look as a preset in one click, apply, update, rename, export or import it, and reapply your last look or a preset automatically at login.
@@ -65,7 +65,7 @@ iMorph Rack donne aux commandes cosmétiques d'iMorph une fenêtre claire, enti�
 ### Fonctionnalités
 
 - **Race et genre :** races classiques, autres races disponibles selon votre client, ou n'importe quelle race par son ID.
-- **Apparence :** modèle du personnage, formes (ID de forme et ID d'affichage), morph du familier et descente de monture.
+- **Apparence :** peau, visage, coiffure et toutes les options de la race affichée, quelle que soit la langue du jeu, modèle du personnage, formes (ID de forme et ID d'affichage), morph du familier et descente de monture.
 - **Objets :** un objet pour chaque emplacement, remplissage avec votre équipement actuel, enchantements d'arme, puis application d'un emplacement ou de tous.
 - **Base de données :** plus de 15 000 objets de WoW Forever, nouveaux équipements et cosmétiques compris, recherche par nom ou ID, filtres par emplacement, catégorie, qualité et niveau. Clic pour copier un ID, Ctrl-clic pour l'aperçu, clic droit pour copier et appliquer.
 - **Presets :** chaque commande envoyée est suivie par personnage. Enregistrez votre look actuel en preset d'un clic, appliquez-le, mettez-le à jour, renommez-le, exportez-le ou importez-le, et réappliquez automatiquement votre dernier look ou un preset à la connexion.
