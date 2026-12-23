@@ -79,9 +79,11 @@ local function SendOne(cmd)
     else
         local eb = DEFAULT_CHAT_FRAME.editBox or ChatFrame1EditBox
         eb:SetText(cmd)
-        ChatEdit_SendText(eb, 0)
+        -- le client 1.60.1 n'a plus les fonctions ChatEdit_* : l'envoi est une méthode du champ de chat
+        if ChatEdit_SendText then ChatEdit_SendText(eb, 0) else eb:SendText(0) end
         eb:SetText("")
-        if ChatEdit_DeactivateChat then ChatEdit_DeactivateChat(eb) end
+        if ChatEdit_DeactivateChat then ChatEdit_DeactivateChat(eb)
+        elseif ChatFrameUtil and ChatFrameUtil.DeactivateChat then ChatFrameUtil.DeactivateChat(eb) end
     end
     sending = false
     if ns.Track then ns.Track(track) end
