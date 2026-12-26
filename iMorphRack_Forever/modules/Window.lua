@@ -12,6 +12,11 @@ local TAB_Y, TAB_H, TAB_GAP = -48, 28, 6
 
 local function SelectTab(key, instant)
     ns.db.tab = key
+    ns.Stage.Live()
+    ns.Stage.Focus(key == "look" and "face" or "body")
+    ns.Stage.Refresh()
+    ns.Stage.Helmet()
+    ns.Stage.UpdateLabels()
     for _, tab in ipairs(main.tabs) do
         local active = tab.info.key == key
         if main.blizz then
@@ -206,16 +211,9 @@ local function BuildBlizzardFrame(title)
         f.tabs[i] = tab
     end
 
-    -- titre de page, comme l'en-tête du grimoire
-    f.pageTitle = f:CreateFontString(nil, "OVERLAY", "QuestFont_Huge")
-    f.pageTitle:SetPoint("TOPLEFT", 36, -76)
-    f.pageTitle:SetTextColor(S.Color(S.INK.text))
-    f.pageTitle:SetShadowOffset(0, 0)
-    local rule = f:CreateTexture(nil, "ARTWORK")
-    rule:SetPoint("TOPLEFT", 30, -104)
-    rule:SetPoint("TOPRIGHT", -30, -104)
-    rule:SetHeight(1)
-    rule:SetColorTexture(0.2, 0.12, 0.04, 0.8)
+    -- nom de la page, à droite des onglets
+    f.pageTitle = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    f.pageTitle:SetPoint("LEFT", f.tabs[#f.tabs], "RIGHT", 16, 0)
 
     -- en haut à droite : thème, Bug, langue (sur la bande des onglets)
     f.lang = UI.LanguageSelector(f)
@@ -225,9 +223,16 @@ local function BuildBlizzardFrame(title)
     f.theme = UI.ThemeSelector(f)
     f.theme:SetPoint("RIGHT", bug, "LEFT", -6, 0)
 
-    f.pageArea = CreateFrame("Frame", nil, f)
-    f.pageArea:SetPoint("TOPLEFT", 30, -116)
-    f.pageArea:SetPoint("BOTTOMRIGHT", -30, 48)
+    -- zone sombre bordée d'or pour le contenu
+    f.stage = ns.Stage.Build(f, UI.STAGE_W, UI.PAGE_H + 24)
+    f.stage:SetPoint("TOPLEFT", 22, -74)
+    local well = CreateFrame("Frame", nil, f)
+    well:SetPoint("TOPLEFT", f.stage, "TOPRIGHT", 14, 0)
+    well:SetSize(UI.PAGE_W + 28, UI.PAGE_H + 24)
+    S.BlizzBox(well)
+    f.pageArea = CreateFrame("Frame", nil, well)
+    f.pageArea:SetPoint("TOPLEFT", 14, -12)
+    f.pageArea:SetSize(UI.PAGE_W, UI.PAGE_H)
     return f
 end
 
@@ -267,12 +272,12 @@ local function BuildWarning(f)
     title:SetText(L["iMorph is not running"])
     local msg = S.Text(warn, 13, "text")
     msg:SetPoint("TOP", title, "BOTTOM", 0, -14)
-    msg:SetWidth(UI.WIDTH - 180)
+    msg:SetWidth(560)
     msg:SetJustifyH("CENTER")
     msg:SetText(L["Launch iMorph and inject it into the game, then the commands will work. This window will disappear on its own."])
 
     -- encadré : iMorph Rack n'est pas iMorph (beaucoup de joueurs confondent les deux)
-    local boxW = UI.WIDTH - 220
+    local boxW = 560
     local box = CreateFrame("Frame", nil, warn)
     box:SetPoint("TOP", msg, "BOTTOM", 0, -18)
     box:SetWidth(boxW)
@@ -297,7 +302,7 @@ local function BuildWarning(f)
     end
     box:SetHeight(h + 14)
 
-    local ignore = UI.Button(warn, L["Continue anyway"], 200, 26, function()
+    local ignore = UI.Button(warn, L["Continue in preview mode"], 260, 28, function()
         warn.ignored = true
         S.FadeTo(warn, 0, 0.25, function() warn:Hide(); warn:SetAlpha(1) end)
     end)
@@ -337,6 +342,16 @@ local function BuildFooter(f)
     glow:SetPoint("CENTER", dot)
     local text = S.Text(status, 12, "muted")
     text:SetPoint("LEFT", dot, "RIGHT", 8, 0)
+    if f.blizz then -- petite plaque sombre à filet doré : lisible sur les ornements du parchemin
+        local edge = status:CreateTexture(nil, "BACKGROUND", nil, 0)
+        edge:SetColorTexture(0.55, 0.42, 0.18, 0.9)
+        edge:SetPoint("TOPLEFT", dot, "LEFT", -9, 11)
+        edge:SetPoint("BOTTOMRIGHT", text, "RIGHT", 10, -11)
+        local plate = status:CreateTexture(nil, "BACKGROUND", nil, 1)
+        plate:SetColorTexture(0.07, 0.05, 0.035, 1)
+        plate:SetPoint("TOPLEFT", edge, 1, -1)
+        plate:SetPoint("BOTTOMRIGHT", edge, -1, 1)
+    end
     local clock = 0
     status:SetScript("OnUpdate", function(_, e)
         clock = clock + e
@@ -347,11 +362,19 @@ local function BuildFooter(f)
         local c = on and C.good or C.bad
         dot:SetVertexColor(S.Color(c))
         glow:SetVertexColor(c[1], c[2], c[3], 0.6)
-        if f.blizz then text:SetTextColor(S.Color(on and S.INK.good or S.INK.bad)) end
+        if f.blizz then text:SetTextColor(S.Color(c)) end
         text:SetText(on and L["iMorph detected"] or L["iMorph not detected"])
     end
     status:Update()
     f.status = status
+
+    local instant = UI.Switch(f, L["Apply every click instantly"], function() return ns.db.instant end, function(v)
+        ns.db.instant = v
+        if v and ns.IsInjected() and ns.HasDraft() then ns.CommitDraft() end
+    end)
+    instant:SetPoint("BOTTOMRIGHT", f.blizz and -24 or -20, f.blizz and 18 or 12)
+    if f.blizz and instant.text then instant.text:SetTextColor(S.Color(S.INK.text)) end
+    UI.Tooltip(instant, L["Apply every click instantly"], L["On: each click is sent to iMorph right away. Off: you first see the result on the 3D character, then click \"Apply\"."])
 end
 
 local function Build()
@@ -359,8 +382,8 @@ local function Build()
     local version = getMeta(ADDON, "Version") or "?"
     local f
     if S.BLIZZ then
-        -- un peu plus grand que le skin Forever : les pages gardent la même taille
-        UI.WIDTH, UI.HEIGHT = 740, 626
+        -- un peu plus grand que le thème par défaut : les pages gardent la même taille
+        UI.WIDTH, UI.HEIGHT = 1068, 650
         f = BuildBlizzardFrame("iMorph Rack (Forever)  |cff9d9d9dv" .. version .. "|r")
     else
         f = S.Window("iMorphRackFrame", UIParent, UI.WIDTH, UI.HEIGHT, "iMorph Rack")
@@ -368,9 +391,13 @@ local function Build()
     main = f
     f:SetFrameStrata("DIALOG")
     f:SetToplevel(true)
+    -- petits écrans : la fenêtre entière reste visible
+    f:SetScale(math.min(1, (UIParent:GetWidth() - 20) / UI.WIDTH, (UIParent:GetHeight() - 20) / UI.HEIGHT))
+    if ns.db.layout ~= 2 then ns.db.layout, ns.db.pos = 2, nil end -- fenêtre bien plus large qu'avant
     local pos = ns.db.pos
     if pos then f:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else f:SetPoint("CENTER") end
     S.Draggable(f, f.blizz and f or f.titleBar, function(self)
+        if ns.Stage.Realign() then return end -- vue en direct : la fenêtre reste calée sur le personnage
         local p, _, rp, x, y = self:GetPoint(1)
         ns.db.pos = { p, rp, x, y }
     end)
@@ -402,9 +429,11 @@ local function Build()
         f.theme:SetPoint("RIGHT", bug, "LEFT", -6, 0)
         f.theme:SetFrameLevel(f.titleBar:GetFrameLevel() + 5)
 
+        f.stage = ns.Stage.Build(f, UI.STAGE_W, UI.PAGE_H)
+        f.stage:SetPoint("TOPLEFT", 20, -92)
         f.pageArea = CreateFrame("Frame", nil, f)
-        f.pageArea:SetPoint("TOPLEFT", 20, -92)
-        f.pageArea:SetPoint("BOTTOMRIGHT", -20, 46)
+        f.pageArea:SetPoint("TOPRIGHT", -20, -92)
+        f.pageArea:SetSize(UI.PAGE_W, UI.PAGE_H)
 
         local rule = S.Rule(f, C.trim, 0.6)
         rule:SetPoint("BOTTOMLEFT", 20, 40)
@@ -419,6 +448,7 @@ local function Build()
     SelectTab(valid and ns.db.tab or ns.PAGES[1].key, true)
 
     BuildWarning(f)
+    f:Hide() -- un cadre neuf est déjà affiché : sans ça, le premier Show() ne déclenche pas OnShow
 end
 
 function ns.Toggle()
@@ -437,4 +467,12 @@ function ns.ShowTab(key)
     if not main then Build() end
     if not main:IsShown() then main:Show() end
     SelectTab(key)
+end
+
+-- choisit un emplacement (clic sur le personnage) et montre ses objets
+function ns.ShowSlot(slot)
+    ns.selectedSlot = slot
+    ns.ShowTab("items")
+    if ns.OnSlotSelected then ns.OnSlotSelected(slot) end
+    ns.Stage.UpdateLabels()
 end

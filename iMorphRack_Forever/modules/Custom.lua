@@ -12,11 +12,11 @@ local function BuildCustomPage(p)
 
     Heading(p, L["New command"], 0, 0)
     Label(p, L["Name"], 12, "muted"):SetPoint("TOPLEFT", 0, -38)
-    local name = EditBox(p, 220, L["e.g. Night elf druid"])
+    local name = EditBox(p, 344, L["e.g. Night elf druid"])
     name:SetPoint("TOPLEFT", 110, -33)
 
     Label(p, L["Command(s)"], 12, "muted"):SetPoint("TOPLEFT", 0, -68)
-    local cmd = EditBox(p, 440, ".race 4; .gender 1; .item 5 2522")
+    local cmd = EditBox(p, 344, ".race 4; .gender 1; .item 5 2522")
     cmd:SetPoint("TOPLEFT", 110, -63)
     cmd:SetMaxLetters(1000)
 

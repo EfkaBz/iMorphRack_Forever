@@ -21,11 +21,14 @@ iMorph Rack gives iMorph's cosmetic commands a clean, fully custom animated wind
 
 ### Features
 
-- **Race and gender:** classic races, other races available on your client, or any race by its ID.
-- **Appearance:** skin color, face, hair and every other option of the displayed race, in any client language, player model, shapeshift forms (form ID and display ID), pet morph and dismount.
-- **Items:** set an item for every equipment slot, fill every slot with your current gear, add weapon enchants, then apply one slot or all of them.
-- **Item database:** more than 15,000 items from WoW Forever, including its new gear and cosmetics, searchable by name or ID and filterable by slot, category, quality and level. Click to copy an ID, Ctrl-click to preview, right-click to copy and apply.
-- **Presets:** every command you send is tracked per character. Save your current look as a preset in one click, apply, update, rename, export or import it, and reapply your last look or a preset automatically at login.
+- **Your character in 3D:** next to every tab. Turn it, zoom on the face, hide your gear, draw your weapons.
+- **Try before you apply:** click to preview a race, a model, a mount or a piece of gear, then Apply or Undo. Or turn on "Apply each click right away".
+- **Equipment:** more than 15,000 items from WoW Forever, searchable by name or ID and filterable by slot, category, quality and level, plus 493 item sets to try in one click.
+- **Race and gender:** classic races and the other races available on your client, picked from portraits.
+- **Hair and face:** hairstyles, faces and skins by name, colors as swatches, in any client language. The helmet is hidden, and the viewer switches to your real character so you see each change live.
+- **Creatures and mounts:** browse the creature models by display ID and pick a mount by name.
+- **Advanced:** scale, title, race by ID, item set, weapon enchants, pet morph and shapeshift forms.
+- **Presets:** every command you send is tracked per character. Save your current look as a preset in one click, preview, apply, update, rename, export or import it, and reapply your last look or a preset automatically at login.
 - **Your own commands:** save named commands, edit them later. Several commands can go on one line, separated by `;`.
 - **Cosmetic only:** commands that touch gameplay (speed, flying, teleport, collisions and similar) are refused.
 - **Reset:** one button to undo every change.
@@ -34,6 +37,10 @@ iMorph Rack gives iMorph's cosmetic commands a clean, fully custom animated wind
 - **Report a bug:** the Bug button in the title bar gives you the Discord link, ready to copy.
 - **Minimap button:** click to open or close the window, drag to move it. iMorph Rack is also in the game's addon menu and has a page in Esc > Options > AddOns.
 - **New version alert:** a line in the chat when a guild or group member has a newer version.
+
+### Known limits
+
+- The game only dresses its 3D preview for your character's own gender. For the other gender, the preview shows the helmet, shoulders and weapons; some recent races only show a dark silhouette. Apply shows the full outfit on your character.
 
 ### Installation
 
@@ -64,11 +71,14 @@ iMorph Rack donne aux commandes cosmétiques d'iMorph une fenêtre claire, enti�
 
 ### Fonctionnalités
 
-- **Race et genre :** races classiques, autres races disponibles selon votre client, ou n'importe quelle race par son ID.
-- **Apparence :** peau, visage, coiffure et toutes les options de la race affichée, quelle que soit la langue du jeu, modèle du personnage, formes (ID de forme et ID d'affichage), morph du familier et descente de monture.
-- **Objets :** un objet pour chaque emplacement, remplissage avec votre équipement actuel, enchantements d'arme, puis application d'un emplacement ou de tous.
-- **Base de données :** plus de 15 000 objets de WoW Forever, nouveaux équipements et cosmétiques compris, recherche par nom ou ID, filtres par emplacement, catégorie, qualité et niveau. Clic pour copier un ID, Ctrl-clic pour l'aperçu, clic droit pour copier et appliquer.
-- **Presets :** chaque commande envoyée est suivie par personnage. Enregistrez votre look actuel en preset d'un clic, appliquez-le, mettez-le à jour, renommez-le, exportez-le ou importez-le, et réappliquez automatiquement votre dernier look ou un preset à la connexion.
+- **Votre personnage en 3D :** à côté de chaque onglet. Tournez-le, zoomez sur le visage, retirez l'équipement, sortez les armes.
+- **Essayez avant d'appliquer :** cliquez pour voir une race, un modèle, une monture ou un équipement, puis Appliquer ou Annuler. Ou activez « Appliquer chaque clic aussitôt ».
+- **Équipement :** plus de 15 000 objets de WoW Forever, recherche par nom ou ID, filtres par emplacement, catégorie, qualité et niveau, et 493 ensembles à essayer d'un clic.
+- **Race et genre :** races classiques et autres races disponibles selon votre client, choisies sur des portraits.
+- **Coiffure et visage :** coiffures, visages et peaux par leur nom, couleurs en pastilles, quelle que soit la langue du jeu. Le casque est masqué et le visualiseur passe sur votre vrai personnage pour voir chaque changement en direct.
+- **Créatures et montures :** parcourez les modèles de créatures par display ID et choisissez une monture par son nom.
+- **Avancé :** taille, titre, race par ID, ensemble, enchantements d'arme, morph du familier et formes.
+- **Presets :** chaque commande envoyée est suivie par personnage. Enregistrez votre look actuel en preset d'un clic, voyez-le en aperçu, appliquez-le, mettez-le à jour, renommez-le, exportez-le ou importez-le, et réappliquez automatiquement votre dernier look ou un preset à la connexion.
 - **Vos commandes :** enregistrez des commandes nommées et modifiez-les ensuite. Plusieurs commandes peuvent tenir sur une ligne, séparées par `;`.
 - **Cosmétique uniquement :** les commandes qui touchent au gameplay (vitesse, vol, téléportation, collisions, etc.) sont refusées.
 - **Réinitialisation :** un bouton pour annuler tous les changements.
@@ -77,6 +87,10 @@ iMorph Rack donne aux commandes cosmétiques d'iMorph une fenêtre claire, enti�
 - **Signaler un bug :** le bouton Bug de la barre de titre donne le lien Discord, prêt à copier.
 - **Bouton de minicarte :** clic pour ouvrir ou fermer la fenêtre, glisser pour le déplacer. iMorph Rack est aussi dans le menu des addons du jeu et a sa page dans Échap > Options > AddOns.
 - **Alerte de nouvelle version :** une ligne dans le chat quand un membre de la guilde ou du groupe a une version plus récente.
+
+### Limites connues
+
+- Le jeu n'habille son aperçu 3D que pour le genre de votre personnage. Pour l'autre genre, l'aperçu montre le casque, les épaules et les armes ; certaines races récentes n'ont qu'une silhouette sombre. Appliquer montre la tenue complète sur votre personnage.
 
 ### Installation
 

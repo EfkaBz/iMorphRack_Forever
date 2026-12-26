@@ -45,8 +45,51 @@ end
 
 -- options de la race et du genre affichés (nil si la race est inconnue)
 function ns.CurrentOptions()
-    local race = ns.CurrentRace()
-    return race and parsed[race * 2 + ns.CurrentGender()]
+    return ns.OptionsFor(ns.CurrentRace(), ns.CurrentGender())
+end
+function ns.OptionsFor(race, gender) return race and parsed[race * 2 + gender] end
+
+-- choix d'une option : nombre, noms { [i] = "..." }, couleurs { [i] = { {r,v,b}, {r,v,b} ou nil } }
+local choices = {}
+local function rgb(h)
+    return { tonumber(h:sub(1, 2), 16) / 255, tonumber(h:sub(3, 4), 16) / 255, tonumber(h:sub(5, 6), 16) / 255 }
+end
+function ns.Choices(id)
+    local c = choices[id]
+    if c then return c end
+    local s = ns.CUST_CHOICES[id] or "0"
+    local kind = s:sub(1, 1)
+    c = { n = 0 }
+    if kind == "n" or kind == "c" then
+        c[kind == "n" and "names" or "colors"] = {}
+        for v in s:sub(2):gmatch("[^,]+") do
+            c.n = c.n + 1
+            if kind == "n" then
+                local e = ns.CHOICE_NAMES[tonumber(v)]
+                c.names[c.n] = e and e[ns.IS_FRENCH and 2 or 1]
+            else
+                local a, b = v:match("^(%x+)/?(%x*)$")
+                c.colors[c.n] = { rgb(a), b ~= "" and rgb(b) or nil }
+            end
+        end
+    else
+        c.n = tonumber(s) or 0
+    end
+    choices[id] = c
+    return c
+end
+
+-- "Elfe de la nuit, Féminin"
+function ns.RaceName(id)
+    for _, races in ipairs({ ns.RACES, ns.EXTRA_RACES }) do
+        for _, r in ipairs(races) do
+            if r.id == id then return ns.L[r.name] end
+        end
+    end
+    return ns.L["Race ID"] .. " " .. tostring(id)
+end
+function ns.ModelName(race, gender)
+    return ns.RaceName(race) .. ", " .. ns.L[gender == 1 and "Female" or "Male"]
 end
 
 function ns.IsCustomization(name)

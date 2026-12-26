@@ -23,13 +23,13 @@ local function BuildPresetsPage(p)
     cmds:SetPoint("BOTTOMRIGHT", -10, 8)
     cmds:SetJustifyV("TOP")
     cmds:SetMaxLines(3)
-    UI.Tooltip(well, L["Current look"], function() return ns.LookCommands(ns.CharDB().look) end)
+    UI.Tooltip(well, L["Current look"], function() return (ns.VisibleLook()) end)
 
-    local name = EditBox(p, 230, L["Preset name"])
+    local name = EditBox(p, 180, L["Preset name"], 24)
     name:SetPoint("TOPLEFT", 0, -92)
     local function saveCurrent()
         local n = strtrim(name:GetText())
-        local text, count = ns.LookCommands(ns.CharDB().look)
+        local text, count = ns.VisibleLook() -- avec l'aperçu en cours
         if count == 0 then Notify(L["Nothing to save: change your look first."]) return end
         if n == "" then name:SetFocus() return end
         local function doSave()
@@ -46,16 +46,20 @@ local function BuildPresetsPage(p)
         end
     end
     name:SetScript("OnEnterPressed", saveCurrent)
-    local saveBtn = Button(p, L["Save as preset"], 150, 24, saveCurrent, true)
-    saveBtn:SetPoint("LEFT", name, "RIGHT", 10, 0)
-    local reapply = Button(p, L["Reapply"], 120, 24, function()
+    local saveBtn = Button(p, L["Save as preset"], 160, 24, saveCurrent, true)
+    saveBtn:SetPoint("LEFT", name, "RIGHT", 8, 0)
+    local reapply = Button(p, L["Reapply"], 106, 24, function()
         local text, count = ns.LookCommands(ns.CharDB().look)
         if count > 0 then ns.ApplyLook(text) end
     end)
     reapply:SetPoint("LEFT", saveBtn, "RIGHT", 8, 0)
     UI.Tooltip(reapply, L["Reapply"], L["Sends the current look again (e.g. after a loading screen)."])
-    local reset = Button(p, L["Reset (.reset)"], 140, 24, function() ns.Run(".reset") end)
-    reset:SetPoint("TOPRIGHT", 0, -92)
+    local previous = Button(p, L["Previous look"], 106, 24, function()
+        local text = ns.CharDB().previous
+        if text then ns.DraftPreset({ name = L["Previous look"], cmd = text }) end
+    end)
+    previous:SetPoint("LEFT", reapply, "RIGHT", 8, 0)
+    UI.Tooltip(previous, L["Previous look"], L["Previews the look of your previous session."])
 
     -- À la connexion ---------------------------------------------------------------
     Heading(p, L["At login"], 0, -134)
@@ -69,7 +73,7 @@ local function BuildPresetsPage(p)
     end, function() return ns.CharDB().auto or "off" end, function(v)
         ns.CharDB().auto = v
     end, { maxRows = 12 })
-    auto:SetPoint("TOPLEFT", 300, -166)
+    auto:SetPoint("TOPRIGHT", 0, -166)
     Label(p, L["Waits for iMorph to be injected, then applies the look."], 11, "muted")
         :SetPoint("TOPLEFT", 0, -194)
 
@@ -118,7 +122,8 @@ local function BuildPresetsPage(p)
 
     local rows = {}
     Refresh = function()
-        local text, count = ns.LookCommands(ns.CharDB().look)
+        local text, count = ns.VisibleLook()
+        previous:SetEnabled(ns.CharDB().previous ~= nil)
         cmds:SetText(count > 0 and text or L["No change tracked yet: the commands you send are recorded here."])
         cur.right:SetText(format(L["%d commands"], count))
         list.right:SetText(format(L["%d presets"], #ns.db.presets))
@@ -128,15 +133,16 @@ local function BuildPresetsPage(p)
         for i, pr in ipairs(ns.db.presets) do
             local r = rows[i]
             if not r then
-                r = CreateFrame("Frame", nil, child)
+                r = CreateFrame("Button", nil, child)
                 r:SetSize(rowW, ROW_H)
-                r:EnableMouse(true)
+                r:SetScript("OnClick", function(self) ns.DraftPreset(self.preset) end)
                 r:SetScript("OnEnter", function(self)
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                     GameTooltip:AddLine(self.preset.name)
                     GameTooltip:AddLine(self.preset.cmd:gsub(";%s*", "\n"), 1, 1, 1)
                     GameTooltip:AddLine(" ")
-                    GameTooltip:AddLine("/imr " .. self.preset.name, 0.4, 1, 0.4)
+                    GameTooltip:AddLine(L["Click: see it on your character"], 0.4, 1, 0.4)
+                    GameTooltip:AddLine("/imr " .. self.preset.name, 0.5, 0.7, 0.9)
                     GameTooltip:Show()
                 end)
                 r:SetScript("OnLeave", GameTooltip_Hide)
@@ -151,17 +157,17 @@ local function BuildPresetsPage(p)
                 r.text:SetWidth(200)
                 r.text:SetWordWrap(false)
                 r.count = S.Text(r, 11, "muted")
-                r.count:SetPoint("LEFT", 246, 0)
-                r.run = Button(r, L["Apply"], 84, 22, nil, true)
-                r.run:SetPoint("RIGHT", -270, 0)
-                r.update = Button(r, L["Update"], 90, 22)
-                r.update:SetPoint("RIGHT", -174, 0)
-                r.export = Button(r, L["Export"], 70, 22)
-                r.export:SetPoint("RIGHT", -100, 0)
-                r.rename = Button(r, L["Rename"], 64, 22)
-                r.rename:SetPoint("RIGHT", -32, 0)
-                r.del = Button(r, "x", 26, 22)
-                r.del:SetPoint("RIGHT", -2, 0)
+                r.count:SetPoint("LEFT", 256, 0)
+                r.sel = r:CreateTexture(nil, "BACKGROUND", nil, 2)
+                r.sel:SetAllPoints()
+                S.Gradient(r.sel, { C.gold[1], C.gold[2], C.gold[3], 0.28 }, { C.gold[1], C.gold[2], C.gold[3], 0.03 }, true)
+                r.run = Button(r, L["Apply"], 90, 22, nil, true)
+                r.run:SetPoint("RIGHT", -124, 0)
+                r.menu = S.Dropdown(r, 112, 180, {
+                    { "update", L["Update"] }, { "rename", L["Rename"] }, { "export", L["Export"] },
+                    { "delete", "|cffff6b6b" .. L["Delete"] .. "|r" }, { "none", L["More"], L["Close"] },
+                }, function() return "none" end, function(v) if r.actions[v] then r.actions[v]() end end)
+                r.menu:SetPoint("RIGHT", -4, 0)
                 rows[i] = r
             end
             r.preset = pr
@@ -170,19 +176,21 @@ local function BuildPresetsPage(p)
             r.text:SetText(pr.name)
             r.count:SetText(format(L["%d commands"], ns.CountCommands(pr.cmd)))
             r.run:SetScript("OnClick", function() ns.ApplyPreset(pr) end)
-            r.update:SetScript("OnClick", function()
-                local t, n = ns.LookCommands(ns.CharDB().look)
+            r.actions = {}
+            r.sel:SetShown(ns.draft.preset == pr)
+            r.actions.update = function()
+                local t, n = ns.VisibleLook()
                 if n == 0 then Notify(L["Nothing to save: change your look first."]) return end
                 UI.Confirm(format(L["Replace the preset \"%s\"?"], pr.name), function()
                     pr.cmd = t
                     Refresh()
                 end)
-            end)
-            r.export:SetScript("OnClick", function()
+            end
+            r.actions.export = function()
                 UI.Dialog(L["Copy this text (Ctrl+C) to share the preset:"], nil,
                     { input = true, text = pr.name .. " = " .. pr.cmd, noCancel = true })
-            end)
-            r.rename:SetScript("OnClick", function()
+            end
+            r.actions.rename = function()
                 UI.Prompt(L["New name:"], pr.name, function(v)
                     v = strtrim(v or "")
                     if v == "" or v == pr.name then return end
@@ -193,8 +201,8 @@ local function BuildPresetsPage(p)
                     pr.name = v
                     Refresh()
                 end)
-            end)
-            r.del:SetScript("OnClick", function()
+            end
+            r.actions.delete = function()
                 UI.Confirm(format(L["Delete \"%s\"?"], pr.name), function()
                     for k, e in ipairs(ns.db.presets) do
                         if e == pr then table.remove(ns.db.presets, k) break end
@@ -203,14 +211,14 @@ local function BuildPresetsPage(p)
                     if c.auto == pr.name then c.auto = "off" end
                     Refresh()
                 end)
-            end)
+            end
             r:Show()
         end
         child:SetHeight(math.max(1, #ns.db.presets * ROW_H))
         empty:SetShown(#ns.db.presets == 0)
     end
 
-    ns.OnLookChanged = function() if p:IsVisible() then Refresh() end end
+    ns.OnLook(function() if p:IsVisible() then Refresh() end end)
     p:SetScript("OnShow", Refresh)
     Refresh()
 end

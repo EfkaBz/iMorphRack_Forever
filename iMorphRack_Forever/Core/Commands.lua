@@ -94,9 +94,10 @@ end
 local function WatchTyped(msg)
     if sending or not ns.db or type(msg) ~= "string" then return end
     local name, args = msg:lower():match("^%.(%a+)%s*(.-)%s*$")
-    if name == "race" then ns.SetRace(args:match("^%d+"))
-    elseif name == "gender" then ns.SetGender(1 - ns.CurrentGender())
+    if name == "race" then ns.StartLook(); ns.SetRace(args:match("^%d+"))
+    elseif name == "gender" then ns.StartLook(); ns.SetGender(1 - ns.CurrentGender())
     elseif name == "reset" then ns.ClearModel() end
+    ns.OnLookChanged()
 end
 local watcher = CreateFrame("Frame")
 watcher:RegisterEvent("PLAYER_LOGIN")

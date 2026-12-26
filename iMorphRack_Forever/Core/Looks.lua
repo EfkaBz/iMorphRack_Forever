@@ -31,11 +31,19 @@ function ns.CharDB()
     return c
 end
 
+-- vrai genre du personnage : lu par son GUID, car iMorph peut changer ce que renvoie UnitSex
+function ns.RealGender()
+    local guid = UnitGUID("player")
+    local sex = guid and select(5, GetPlayerInfoByGUID(guid))
+    if sex ~= 2 and sex ~= 3 then sex = UnitSex("player") end
+    return sex == 3 and 1 or 0
+end
+
 -- genre affiché : iMorph ne sait que basculer, on retient donc l'état (nil = genre réel)
 function ns.CurrentGender()
     local g = ns.db and ns.CharDB().gender
     if g then return g end
-    return UnitSex("player") == 3 and 1 or 0
+    return ns.RealGender()
 end
 function ns.SetGender(g) if ns.db then ns.CharDB().gender = g end end
 
@@ -47,6 +55,23 @@ function ns.ClearModel()
     if not ns.db then return end
     local c = ns.CharDB()
     c.race, c.gender = nil, nil
+    c.active = false
+end
+
+-- le look enregistré est-il vraiment affiché ? (faux après une connexion ou une nouvelle injection)
+function ns.LookActive()
+    return ns.db ~= nil and ns.IsInjected() and ns.CharDB().active == true
+end
+
+-- premier changement depuis la connexion : l'ancien look n'est plus affiché, on repart de zéro
+function ns.StartLook(isReset)
+    local c = ns.CharDB()
+    if not ns.IsInjected() or c.active then return end
+    if not isReset and next(c.look) then
+        c.previous = ns.LookCommands(c.look)
+        wipe(c.look)
+    end
+    c.active = true
 end
 
 -- appelé pour chaque commande envoyée : met à jour le look actuel
@@ -55,8 +80,13 @@ function ns.Track(cmd)
     local name, args = cmd:match("^%.(%a+)%s*(.-)%s*$")
     if not name then return end
     name = name:lower()
-    local look = ns.CharDB().look
-    if name == "race" then ns.SetRace(args:match("^%d+")) end
+    local c = ns.CharDB()
+    local look = c.look
+    ns.StartLook(name == "reset")
+    if name == "race" then
+        ns.SetRace(args:match("^%d+"))
+        look.morph = nil -- une race remplace le morph
+    end
     if name == "reset" then
         wipe(look)
         ns.ClearModel()
@@ -185,7 +215,8 @@ f:SetScript("OnEvent", function(self, _, isLogin, isReload)
     if isLogin or isReload then
         local c = ns.CharDB()
         -- nouvelle connexion : iMorph a remis le personnage à zéro
-        if isLogin then ns.ClearModel() end
+        if isLogin then ns.ClearModel()
+        elseif c.active == nil then c.active = ns.IsInjected() and next(c.look) ~= nil end
         pending = c.auto ~= nil and c.auto ~= "off"
         -- laisse le temps au personnage d'apparaître avant de le modifier
         C_Timer.After(3, AutoApply)

@@ -294,7 +294,9 @@ function S.Shadow(f, size, alpha, col)
     holder:SetPoint("BOTTOMRIGHT", size, -size)
     holder:SetFrameLevel(math.max(0, f:GetFrameLevel() - 1))
     col = col or { 0, 0, 0 }
-    for _, t in pairs(slice9(holder, MEDIA .. "Shadow", 64, 16, size * 1.6, "BACKGROUND", -8)) do
+    local pieces = slice9(holder, MEDIA .. "Shadow", 64, 16, size * 1.6, "BACKGROUND", -8)
+    f.shadowCenter = pieces.CENTER
+    for _, t in pairs(pieces) do
         t:SetVertexColor(col[1], col[2], col[3], alpha or 0.7)
     end
     f.shadow = holder
@@ -332,7 +334,9 @@ function S.Rounded(f, r, top, bottom, border)
     if S.BLIZZ then return blizzBox(f) end
     r, top, bottom = r or 12, top or C.bg1, bottom or C.bg2
     local cs = r * 16 / 12
-    for _, t in pairs(slice9(f, MEDIA .. "RoundFill", 64, 16, cs, "BACKGROUND", -7)) do
+    local fill = slice9(f, MEDIA .. "RoundFill", 64, 16, cs, "BACKGROUND", -7)
+    f.fillCenter = fill.CENTER
+    for _, t in pairs(fill) do
         if t.row == "TOP" then t:SetVertexColor(color(top))
         elseif t.row == "BOTTOM" then t:SetVertexColor(color(bottom))
         else gradient(t, top, bottom, false, true) end
