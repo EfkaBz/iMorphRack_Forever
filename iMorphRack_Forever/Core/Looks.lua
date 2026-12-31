@@ -5,7 +5,7 @@ local L = ns.L
 -- commandes suivies, dans l'ordre où on les renvoie (l'itemset avant les objets pour qu'ils priment)
 -- "cust" = options de personnalisation (.facialhair 2, .skincolor 3...), renvoyées telles quelles
 local ORDER = { "race", "gender", "morph", "scale", "face", "hair", "haircolor", "features", "cust",
-    "itemset", "item", "enchant", "title", "mount", "morphpet", "shapeshift" }
+    "itemset", "item", "enchant", "title", "customtitle", "mount", "morphpet", "shapeshift" }
 local TRACKED, KEYED = {}, { item = true, enchant = true, shapeshift = true }
 for _, k in ipairs(ORDER) do TRACKED[k] = true end
 TRACKED.cust = nil
@@ -99,6 +99,8 @@ function ns.Track(cmd)
         look.mount = nil
     elseif TRACKED[name] and args ~= "" then
         look[name] = args
+        -- ".customtitle _ 0" : titre personnalisé vidé
+        if name == "customtitle" and args:match("^_*%s*[01]?$") then look.customtitle = nil end
     elseif name == "cust" then -- option inconnue de la table, gardée avec son ID
         local id, v = args:match("^(%d+)%s+(%d+)$")
         if not id then return end

@@ -1,9 +1,9 @@
 ## Interface: 11508, 11509, 11601, 16001
 ## Title: iMorph Rack (Forever)
-## Notes: Interface for iMorph cosmetic commands (race, gender, morph, items, mounts) + custom commands, presets
-## Notes-frFR: Interface pour les commandes cosmétiques iMorph (race, genre, morph, objets, montures) + commandes personnalisées, presets
+## Notes: Interface for iMorph cosmetic commands (race, gender, morph, title, items, mounts) + custom commands, presets
+## Notes-frFR: Interface pour les commandes cosmétiques iMorph (race, genre, morph, titre, objets, montures) + commandes personnalisées, presets
 ## Author: Daeler
-## Version: 2.0.0
+## Version: 2.1.0
 ## IconTexture: Interface\AddOns\iMorphRack_Forever\media\icon
 ## X-Category: Miscellaneous
 ## Category: Daeler Addons
@@ -27,6 +27,7 @@ Core\Core.lua
 # Data
 Data\Items.lua
 Data\Gallery.lua
+Data\Titles.lua
 
 # UI
 modules\Widgets.lua
@@ -36,6 +37,7 @@ modules\Equipment.lua
 modules\Race.lua
 modules\Appearance.lua
 modules\Morph.lua
+modules\Titles.lua
 modules\Presets.lua
 modules\Advanced.lua
 modules\Custom.lua

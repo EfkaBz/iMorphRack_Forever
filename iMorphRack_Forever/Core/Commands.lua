@@ -5,7 +5,8 @@ local _, ns = ...
 ns.BLOCKED = { "flag", "speed", "fly", "tele", "nameplate", "collision", "wallclimb", "gravity" }
 
 function ns.IsAllowed(cmd)
-    local l = cmd:lower()
+    -- le texte d'un titre personnalisé est libre ("the_Butterfly" contient "fly")
+    local l = cmd:lower():gsub("%.customtitle%s[^;\n]*", "")
     for _, word in ipairs(ns.BLOCKED) do
         if l:find(word, 1, true) then return false, word end
     end

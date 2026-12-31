@@ -27,6 +27,7 @@ iMorph Rack gives iMorph's cosmetic commands a clean, fully custom animated wind
 - **Race and gender:** classic races and the other races available on your client, picked from portraits.
 - **Hair and face:** hairstyles, faces and skins by name, colors as swatches, in any client language. The helmet is hidden, and the viewer switches to your real character so you see each change live.
 - **Creatures and mounts:** browse the creature models by display ID and pick a mount by name.
+- **Title:** pick one of the 40 titles of WoW Forever by name, or write your own and place it before or after your name.
 - **Advanced:** scale, title, race by ID, item set, weapon enchants, pet morph and shapeshift forms.
 - **Presets:** every command you send is tracked per character. Save your current look as a preset in one click, preview, apply, update, rename, export or import it, and reapply your last look or a preset automatically at login.
 - **Your own commands:** save named commands, edit them later. Several commands can go on one line, separated by `;`.
@@ -77,6 +78,7 @@ iMorph Rack donne aux commandes cosmétiques d'iMorph une fenêtre claire, enti�
 - **Race et genre :** races classiques et autres races disponibles selon votre client, choisies sur des portraits.
 - **Coiffure et visage :** coiffures, visages et peaux par leur nom, couleurs en pastilles, quelle que soit la langue du jeu. Le casque est masqué et le visualiseur passe sur votre vrai personnage pour voir chaque changement en direct.
 - **Créatures et montures :** parcourez les modèles de créatures par display ID et choisissez une monture par son nom.
+- **Titre :** choisissez l'un des 40 titres de WoW Forever par son nom, ou écrivez le vôtre, avant ou après votre nom.
 - **Avancé :** taille, titre, race par ID, ensemble, enchantements d'arme, morph du familier et formes.
 - **Presets :** chaque commande envoyée est suivie par personnage. Enregistrez votre look actuel en preset d'un clic, voyez-le en aperçu, appliquez-le, mettez-le à jour, renommez-le, exportez-le ou importez-le, et réappliquez automatiquement votre dernier look ou un preset à la connexion.
 - **Vos commandes :** enregistrez des commandes nommées et modifiez-les ensuite. Plusieurs commandes peuvent tenir sur une ligne, séparées par `;`.
