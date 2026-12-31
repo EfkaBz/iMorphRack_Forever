@@ -332,7 +332,7 @@ end
 function UI.Confirm(message, onAccept) UI.Dialog(message, onAccept) end
 
 -- Signaler un bug : le jeu ne peut pas ouvrir de lien, l'invitation Discord est affichée sélectionnée
-ns.DISCORD = "https://discord.com/invite/2WXxyC84NJ"
+ns.DISCORD = "https://discord.gg/SdFjskmcKp"
 function ns.ReportBug()
     UI.Dialog(L["Report a bug on Discord: press Ctrl+C to copy the link."], nil,
         { input = true, text = ns.DISCORD, ok = CLOSE, noCancel = true, locked = true })
